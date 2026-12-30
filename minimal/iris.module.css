@@ -1,0 +1,161 @@
+@font-face {
+ font-family: "Iris Figtree";
+ font-weight: 300 900;
+ font-style: normal;
+ font-display: swap;
+ src: url("./fonts/figtree-latin-ext-wght-normal.woff2") format("woff2");
+}
+@font-face {
+ font-family: "Iris Figtree";
+ font-weight: 300 900;
+ font-style: normal;
+ font-display: swap;
+ src: url("./fonts/figtree-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+ font-family: "Iris Figtree";
+ font-weight: 300 900;
+ font-style: italic;
+ font-display: swap;
+ src: url("./fonts/figtree-latin-ext-wght-italic.woff2") format("woff2");
+}
+@font-face {
+ font-family: "Iris Figtree";
+ font-weight: 300 900;
+ font-style: italic;
+ font-display: swap;
+ src: url("./fonts/figtree-latin-wght-italic.woff2") format("woff2");
+}
+html.iris:root {
+ --semantic-font-family-ui: "Iris Figtree", var(--primitive-font-family-sans-serif);
+ --semantic-font-family-prose: "Iris Figtree", var(--primitive-font-family-sans-serif);
+ --semantic-dimension-radius-small: 7px;
+ --semantic-dimension-radius-medium: 10px;
+ --semantic-dimension-radius-large: 14px;
+
+ --semantic-color-background-canvas: #fafafd;
+ --semantic-color-background-surface: #efeff5;
+ --semantic-color-background-fill-secondary: #ffffff;
+ --semantic-color-background-fill-secondary-active: #e4e4ee;
+ --semantic-color-background-fill-selected: #6547ce;
+ --semantic-color-background-fill-ghost-neutral-hover: #20202a0d;
+ --semantic-color-background-fill-ghost-neutral-active: #20202a19;
+ --semantic-color-border-primary: #d3d3dc;
+ --semantic-color-border-secondary: #e4e4e8;
+ --semantic-color-text-primary: #20202a;
+ --semantic-color-text-secondary: #6c6c74;
+ --semantic-color-icon-primary: #20202a;
+ --semantic-color-icon-secondary: #6c6c74;
+ --semantic-color-focus-ring: #6547ce;
+ --semantic-color-focus-halo: #6547ce30;
+ --iris-user-tint: 10%;
+ --semantic-color-text-link: #6547ce;
+ --semantic-color-icon-information: #6547ce;
+ --semantic-color-border-information: #6547ce;
+}
+html.iris:root[data-color-scheme="dark"] {
+ --semantic-color-background-canvas: #121216;
+ --semantic-color-background-surface: #18181e;
+ --semantic-color-background-fill-secondary: #1e1e26;
+ --semantic-color-background-fill-secondary-active: #30303b;
+ --semantic-color-background-fill-selected: #a799ff;
+ --semantic-color-background-fill-ghost-neutral-hover: #ececf30d;
+ --semantic-color-background-fill-ghost-neutral-active: #ececf319;
+ --semantic-color-border-primary: #35353e;
+ --semantic-color-border-secondary: #28282c;
+ --semantic-color-text-primary: #ececf3;
+ --semantic-color-text-secondary: #a0a0a6;
+ --semantic-color-icon-primary: #ececf3;
+ --semantic-color-icon-secondary: #a0a0a6;
+ --semantic-color-focus-ring: #a799ff;
+ --semantic-color-focus-halo: #a799ff30;
+ --iris-user-tint: 10%;
+ --semantic-color-text-link: #a799ff;
+ --semantic-color-icon-information: #a799ff;
+ --semantic-color-border-information: #a799ff;
+}
+@media (prefers-color-scheme: dark) {
+ html.iris:root:not([data-color-scheme]) {
+ --semantic-color-background-canvas: #121216;
+ --semantic-color-background-surface: #18181e;
+ --semantic-color-background-fill-secondary: #1e1e26;
+ --semantic-color-background-fill-secondary-active: #30303b;
+ --semantic-color-background-fill-selected: #a799ff;
+ --semantic-color-background-fill-ghost-neutral-hover: #ececf30d;
+ --semantic-color-background-fill-ghost-neutral-active: #ececf319;
+ --semantic-color-border-primary: #35353e;
+ --semantic-color-border-secondary: #28282c;
+ --semantic-color-text-primary: #ececf3;
+ --semantic-color-text-secondary: #a0a0a6;
+ --semantic-color-icon-primary: #ececf3;
+ --semantic-color-icon-secondary: #a0a0a6;
+ --semantic-color-focus-ring: #a799ff;
+ --semantic-color-focus-halo: #a799ff30;
+ --iris-user-tint: 10%;
+ --semantic-color-text-link: #a799ff;
+ --semantic-color-icon-information: #a799ff;
+ --semantic-color-border-information: #a799ff;
+ }
+}
+
+/* Keep the rail and its footer on the Iris surface, distinct from chat. */
+html.iris :is([data-coding-sidebar], [data-coding-drawer-kept]) {
+ --semantic-color-background-canvas: var(--semantic-color-background-surface);
+ background-color: var(--semantic-color-background-surface);
+}
+
+/* Only the reader's own bubble, not its actions or footer. */
+html.iris [data-transcript-user="own"] > [class*="message-module_bubble__"] {
+ padding-block: calc(var(--semantic-dimension-space-padding-medium) + 2px);
+ --accent: var(--semantic-color-text-link);
+ --base: var(--semantic-color-background-fill-secondary);
+ background: linear-gradient(105deg,
+  color-mix(in srgb, var(--accent) calc(var(--iris-user-tint) * 1.18), var(--base)),
+  color-mix(in srgb, var(--accent) calc(var(--iris-user-tint) * .82), var(--base)));
+ box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) calc(var(--iris-user-tint) * .9), transparent);
+}
+
+html.iris [data-transcript-user="own"] [class*="message-module_text__"] {
+ font-size: calc(var(--semantic-typography-ui-primary-font-size) - 0.0625rem);
+}
+
+/* Bordered tool cards only. Preserve the grid's shared baseline. */
+html.iris :is([data-transcript-call], [data-transcript-shown]) [class*="file-card-module_root__"] {
+ padding-block: 4px;
+ padding-inline-start: 10px;
+}
+html.iris :is([data-transcript-call], [data-transcript-shown]) [class*="file-card-module_title__"] {
+ font-size: .875rem;
+}
+html.iris :is([data-transcript-call], [data-transcript-shown]) [class*="file-card-module_description__"] {
+ font-size: .8125rem;
+}
+
+/* Center the action glyph in a padded hover target, not a glyph-sized fill. */
+html.iris :is([data-transcript-call], [data-transcript-shown]) [class*="file-card-module_actions__"] button[class*="icon-button-module_root__"] {
+ box-sizing: border-box;
+ inline-size: 32px;
+ block-size: 32px;
+ padding: 6px;
+}
+html.iris :is([data-transcript-call], [data-transcript-shown]) [class*="file-card-module_actions__"] button[class*="icon-button-module_root__"]::before {
+ inline-size: 100%;
+ block-size: 100%;
+}
+
+/* Quoted context sits directly on the message tint. */
+html.iris [data-transcript-user="own"] [data-transcript-quoted] {
+ background: transparent;
+ border-radius: 0;
+ border-inline-start: 2px solid color-mix(in srgb, var(--semantic-color-text-link) 55%, transparent);
+ padding: 1px 0;
+ padding-inline-start: 10px;
+ margin-block: 0 5px;
+ color: color-mix(in srgb, var(--semantic-color-text-primary) 38%, var(--semantic-color-text-secondary));
+ font-size: .875rem;
+ line-height: 1.4;
+}
+html.iris [data-transcript-user="own"] [data-transcript-quoted]:not(:first-child) {
+ margin-block-start: 12px;
+}
+
