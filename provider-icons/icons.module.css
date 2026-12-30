@@ -1,0 +1,29 @@
+/* Composer provider marks: @lobehub/icons-static-svg 1.107.0 (icons/LICENSE). */
+/* Move the trigger and its hover surface together, not the inner text. */
+html.icons [data-composer-footer] [data-providers-model-trigger]:has([data-daniel-provider]) {
+ translate: 0 2px;
+}
+html.icons [data-composer-footer] [data-daniel-provider]::before {
+ content: "";
+ flex: 0 0 13px;
+ inline-size: 13px;
+ block-size: 13px;
+ align-self: center;
+ margin-inline-end: 2px;
+ background-color: var(--semantic-color-icon-secondary);
+ mask: var(--provider-mark) center / contain no-repeat;
+}
+[data-daniel-provider="openai"] { --provider-mark: url("./icons/openai.svg"); }
+[data-daniel-provider="anthropic"] { --provider-mark: url("./icons/anthropic.svg"); }
+[data-daniel-provider="google"] { --provider-mark: url("./icons/google.svg"); }
+[data-daniel-provider="gemini"] { --provider-mark: url("./icons/gemini.svg"); }
+[data-daniel-provider="xai"] { --provider-mark: url("./icons/xai.svg"); }
+[data-daniel-provider="mistral"] { --provider-mark: url("./icons/mistral.svg"); }
+[data-daniel-provider="deepseek"] { --provider-mark: url("./icons/deepseek.svg"); }
+[data-daniel-provider="openrouter"] { --provider-mark: url("./icons/openrouter.svg"); }
+[data-daniel-provider="ollama"] { --provider-mark: url("./icons/ollama.svg"); }
+[data-daniel-provider="azure"] { --provider-mark: url("./icons/azure.svg"); }
+[data-daniel-provider="githubcopilot"] { --provider-mark: url("./icons/githubcopilot.svg"); }
+[data-daniel-provider="groq"] { --provider-mark: url("./icons/groq.svg"); }
+[data-daniel-provider="bedrock"] { --provider-mark: url("./icons/bedrock.svg"); }
+

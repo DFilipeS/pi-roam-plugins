@@ -1,0 +1,17 @@
+{
+  "name": "daniel-provider-icons",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "keywords": [
+    "pi-roam-plugin"
+  ],
+  "peerDependencies": {
+    "@earendil-works/pi-roam": "^1.12.0"
+  },
+  "description": "Monochrome provider logos in the composer model picker.",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@earendil-works/pi-roam": "^1.12.0"
+  }
+}
