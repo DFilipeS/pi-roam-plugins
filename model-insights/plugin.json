@@ -1,0 +1,9 @@
+{
+  "name": "daniel.insights",
+  "title": "Model Insights",
+  "description": "Token speed and request timing in the composer footer.",
+  "version": "0.1.0",
+  "requires": [
+    "pi.transcript"
+  ]
+}
