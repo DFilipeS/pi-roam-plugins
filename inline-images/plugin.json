@@ -1,0 +1,7 @@
+{
+  "name": "daniel.images",
+  "title": "Inline Media",
+  "description": "Captioned local images and videos, comparisons and carousels in agent replies.",
+  "version": "0.1.0",
+  "requires": ["pi.transcript", "pi.files", "pi.sessions", "pi.harness"]
+}
