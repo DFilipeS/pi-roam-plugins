@@ -1,6 +1,6 @@
 # Inline Media
 
-Show local images and videos in finished agent replies. Click images to enlarge them. Swipe or use the carousel buttons or arrow keys to change slides.
+Show local images and videos in finished agent replies. Agents also get guidance on using Pi Roam’s built-in charts and diagrams. Click images to enlarge them. Swipe or use the carousel buttons or arrow keys to change slides.
 
 ## Examples
 
@@ -38,6 +38,29 @@ With Inline Media installed, start a session in the repository root and ask the 
 ```
 
 </details>
+
+## Charts and diagrams
+
+Pi Roam 1.12 already renders fenced `mermaid` blocks with [Pele](https://pele.run/). Inline Media tells agents when to use them; the rendering works even without this plugin. Try asking “Show these weekly orders as a bar chart” or “Diagram the shipping decision.”
+
+````md
+```mermaid
+xychart
+  title "Weekly orders"
+  x-axis [Mon, Tue, Wed, Thu, Fri]
+  y-axis "Orders" 0 --> 50
+  bar [18, 32, 24, 45, 37]
+```
+
+```mermaid
+flowchart LR
+  A[Order] --> B{In stock?}
+  B -->|Yes| C[Ship]
+  B -->|No| D[Restock]
+```
+````
+
+Diagrams adapt to the pane width. If Pele can’t draw a block, Pi Roam shows its source instead. See [Pele’s examples](https://pele.run/examples) for more chart types and syntax.
 
 ## Usage
 
