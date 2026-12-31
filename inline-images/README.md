@@ -43,6 +43,8 @@ With Inline Media installed, start a session in the repository root and ask the 
 
 Put Markdown images in a paragraph of their own, between blank lines. Use plain text for captions and wrap paths containing spaces in angle brackets, as in `![After](<after changes.webm>)`. Agents get these formatting instructions automatically. Ordinary file chips, uploads, remote URLs, and tool outputs are unchanged.
 
+In the full-screen image viewer, use Download next to Close for the original file or a full-resolution PNG, JPEG or WebP (where supported). Conversions are local, still-frame exports. JPEG uses a white background for transparent areas. Choose Original for animation and metadata.
+
 Click the play button to start a video. MP4, WebM and MOV playback depends on the browser and codec. Native controls handle seeking, volume and fullscreen. Swipe across the center of the video to change slides; leaving the slide pauses playback. Pi Files provides a day-long streaming URL for seeking; reopen the conversation to refresh it if it expires.
 
 Media are live files, not snapshots. The reader needs access through Pi Files on the conversation's machine. Use absolute Unix paths or paths relative to the conversation folder. Moving or deleting files can break older previews.

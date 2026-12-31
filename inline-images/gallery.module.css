@@ -30,3 +30,4 @@
 .gallery .play { position: absolute; inset: 0; width: 100%; height: 100%; display: grid; place-items: center; }
 .gallery .play:hover circle { fill-opacity: .7; }
 .gallery .play:focus-visible { outline-offset: -3px; }
+.exportError { position: absolute; top: calc(100% + 8px); right: 0; width: max-content; max-width: 70vw; padding: 8px 12px; border-radius: 8px; background: #222; color: white; font-size: 13px; }

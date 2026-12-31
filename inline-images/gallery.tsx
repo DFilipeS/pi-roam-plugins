@@ -1,6 +1,7 @@
 import { ImageViewer, type ImageViewerItem } from '@earendil-works/elanor-react';
 import { type PointerEvent, useEffect, useRef, useState } from 'react';
 import type { Media } from './groups.ts';
+import { DownloadImage } from './download.tsx';
 import css from './gallery.module.css';
 
 export type Slide = Media & { picture?: ImageViewerItem; video?: string; failed?: boolean };
@@ -152,6 +153,7 @@ export function Gallery({ slides }: { slides: Slide[] }) {
     <ImageViewer.Root handle={handle}>
       <ImageViewer.Popup label={(i, count) => `Image ${i + 1} of ${count}`}>
         <ImageViewer.Picture />
+        <ImageViewer.Actions aria-label="Image actions"><DownloadImage/></ImageViewer.Actions>
         <ImageViewer.Close aria-label="Close" />
         <ImageViewer.Previous aria-label="Previous" />
         <ImageViewer.Next aria-label="Next" />
